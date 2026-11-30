@@ -122,14 +122,16 @@ Testing dates: 10-11 November 2026.
 4. Activities Performed
     Footprinting & Reconnaissance
 ## Domain registration (whois)
-The whois networkwalks.com command returned the following:
-• Registrar: GoDaddy.com, LLC
-• Created: 6 November 2019
-• Expires: 6 November 2027
-• Last updated: 12 November 2025
-• Name servers: NS6135.HOSTGATOR.COM and NS6136.HOSTGATOR.COM
-• DNSSEC: unsigned
-• Domain status: transfer, update, delete and renew locks are enabled (client*Prohibited)
+<p>The <code>whois networkwalks.com</code> command returned the following:</p>
+<ul>
+  <li><strong>Registrar:</strong> GoDaddy.com, LLC</li>
+  <li><strong>Created:</strong> 6 November 2019</li>
+  <li><strong>Expires:</strong> 6 November 2027</li>
+  <li><strong>Last updated:</strong> 12 November 2025</li>
+  <li><strong>Name servers:</strong> NS6135.HOSTGATOR.COM and NS6136.HOSTGATOR.COM</li>
+  <li><strong>DNSSEC:</strong> unsigned</li>
+  <li><strong>Domain status:</strong> transfer, update, delete and renew locks are enabled (client*Prohibited)</li>
+</ul>
 
 ![](WHOIS.png)
 
@@ -145,16 +147,12 @@ Using Google's resolver (8.8.8.8), the domain resolved to 192.232.216.135 (non-a
 ---
 
 ## DNS enumeration (dnsrecon)
-dnsrecon -d networkwalks.com revealed:
-• SOA: ns6135.hostgator.com (50.87.144.87)
-• NS: ns6135.hostgator.com (50.87.144.87) and ns6136.hostgator.com (192.232.216.131)
-• BIND version disclosed on both name servers: 9.16.23-RH
-• MX: mail.networkwalks.com (192.232.216.135)
-• A: 192.232.216.135
-• TXT (SPF): v=spf1 +a +mx +ip4:50.87.144.87 +include:websitewelcome.com ~all
-• TXT: a Google site-verification record
-• SRV: multiple _autodiscover._tcp records pointing to cpanelemaildiscovery.cpanel.net, indicating cPanel-based hosting
-• Error: no answer for the DNSSEC query, consistent with the whois result
+<ul>
+  <li><strong>SOA:</strong> ns6135.hostgator.com (50.87.144.87)</li>
+  <li><strong>BIND version disclosed on both name servers:</strong> 9.16.23-RH</li>
+  <li><strong>MX:</strong> mail.networkwalks.com (192.232.216.135)</li>
+  <li><strong>TXT:</strong> a Google site-verification record</li>
+</ul>
 
 ![](DNSRECON-D.png)
 
@@ -162,27 +160,29 @@ dnsrecon -d networkwalks.com revealed:
 
 ##  HTTP header analysis (curl)
 curl -I https://networkwalks.com returned HTTP/2 200 with these notable headers:
-• server: Apache
-• x-nginx-cache: WordPress and x-endurance-cache-level: 0, indicating WordPress with a hosting-level cache
-• A link header exposing the WordPress REST API (/wp-json/) and a JSON alternate for page ID 53
-• A __wpdm_client cookie set with secure and HttpOnly flags
-• referrer-policy: no-referrer-when-downgrade
-• A permissions-policy header listing trusted third parties (Google, reCAPTCHA, Cloudflare, hCaptcha)
+<ul>
+  <li><strong>Server:</strong> Apache</li>
+  <li>A link header exposing the WordPress REST API (<code>/wp-json/</code>) and a JSON alternate for page ID 53</li>
+  <li><strong>Referrer-Policy:</strong> no-referrer-when-downgrade</li>
+  <li>A <strong>Permissions-Policy</strong> header listing trusted third parties (Google, reCAPTCHA, Cloudflare, hCaptcha)</li>
+</ul>
 
 ![](CURL-I.png)
 
 ---
 
 ##  Technology fingerprinting (whatweb)
-whatweb networkwalks.com showed an HTTP 301 redirect to HTTPS, followed by a 200 OK. Identified technologies:
-• Apache web server
-• WordPress 7.1.4
-• WordPress Download Manager plugin 3.3.76
-• jQuery 3.7.1
-• Google Tag Manager and HTML5
-• Site title "Networkwalks Academy"
-• Public email address info@networkwalks.com
-• IP 192.232.216.135 (United States)
+whatweb networkwalks.com showed an HTTP 301 redirect to HTTPS, Identified technologies:
+<ul>
+  <li>Apache web server</li>
+  <li>WordPress 7.1.4</li>
+  <li>WordPress Download Manager plugin 3.3.76</li>
+  <li>jQuery 3.7.1</li>
+  <li>Google Tag Manager and HTML5</li>
+  <li>Site title "Networkwalks Academy"</li>
+  <li>Public email address info@networkwalks.com</li>
+  <li>IP 192.232.216.135 (United States)</li>
+</ul>
 
 ![](WHATWEB.png)
 
@@ -191,9 +191,8 @@ wafw00f networkwalks.com (v2.4.2) detected that the site is behind ModSecurity (
 
 ![](WHATWEB.png)
 
-4.1.7 OSINT with theHarvester
-theHarvester 4.11.1 was run in two configurations:
-• theHarvester -d microsoft.com -l 1000 -b baidu returned no IPs, emails, people or hosts from Baidu.
+4.1.7 OSINT with theHarvester-
+theHarvester -d microsoft.com -l 1000 -b baidu returned no IPs, emails, people or hosts from Baidu.
 These runs were used to test the tool and learn how it behaves. They showed that theHarvester's output depends heavily on configured API keys and the choice of data source.
 The lab names microsoft.com as the example target. theHarvester reads public sources and does not touch the target directly, so these searches were passive.
 
@@ -211,11 +210,13 @@ In Maltego Desktop 4.14.0, networkwalks.com was added as a Domain entity. The "T
 ## 4.2 Network Scanning with Zenmap (Ping Scan)
 Zenmap was used to run a ping scan (host discovery) on the local network the Kali VM is connected to. A ping scan only checks which hosts are online. It does not scan ports or identify services. This is a separate target from networkwalks.com, and it is the author's own home network, so the scan was done with full authorisation. 
 Observations:
-• The scan found 8 live hosts, each connected directly to the VM, which is expected on a flat home network.
-• Most are consumer devices: an iPhone, a laptop, a home router, a set-top box and smart-home devices.
-• No host shows a padlock or other marker, because a ping scan does not test ports or services.
-• Every device that answered the ping is visible to anyone on the same network, which is the main exposure shown by this scan.
-Limitation: a ping scan only shows which devices are online. A follow-up port and service scan (e.g. Zenmap's Intense scan) would be needed to find open ports and software versions. Device names and IP addresses are blurred in Figure 10 and replaced with generic labels in the table above.
+<ul>
+  <li>The scan found 8 live hosts, each connected directly to the VM, which is expected on a flat home network.</li>
+  <li>Most are consumer devices: an iPhone, a laptop, a home router, a set-top box and smart-home devices.</li>
+  <li>No host shows a padlock or other marker, because a ping scan does not test ports or services.</li>
+  <li>Every device that answered the ping is visible to anyone on the same network, which is the main exposure shown by this scan.</li>
+</ul>
+<p><strong>Limitation:</strong> a ping scan only shows which devices are online. A follow-up port and service scan (e.g. Zenmap's Intense scan) would be needed to find open ports and software versions. Device names and IP addresses are blurred in Figure 10 and replaced with generic labels in the table above.</p>
 
 ![](ping_blurred.png)
 
